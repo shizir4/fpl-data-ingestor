@@ -34,6 +34,15 @@ management:
 app:
   version: ${APP_VERSION:dev}
 
+fpl:
+  api:
+    base-url: https://fantasy.premierleague.com
+    connect-timeout: 10s
+    read-timeout: 30s
+  ingest:
+    cron: "0 0 0 * * *"
+  teams:
+    check-cron: "0 0 10 * * *"
 ---
 spring:
   config:

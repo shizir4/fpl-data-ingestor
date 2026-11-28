@@ -1,0 +1,37 @@
+The 4 core tables (the important data)
+#	Table	From API key	Rows	Holds
+1	teams	teams	20	Clubs
+2	positions	element_types	4	GK/DEF/MID/FWD + squad rules
+3	gameweeks	events	38	One row per gameweek
+4	players	elements	672	Every selectable player
+
+
+Columns, grouped:
+teams — id, code, name, short_name, league_position, played, win/draw/loss, points, form, strength* (6 home/away attack/defence columns), unavailable, team_division, pulse_id, link_url
+
+positions — id, singular_name, singular_name_short, plural_name, plural_name_short, squad_select, squad_min/max_select, squad_min/max_play, ui_shirt_specific, element_count
+
+gameweeks — id, name, deadline_time, release_time, deadline_time_epoch, average_entry_score, highest_score, finished, data_checked, released, is_current/is_next/is_previous, most_selected/captained/vice_captained, top_element, top_element_points, …
+
+players (77 columns) — identity (first_name, web_name, birth_date, …), classification (team_id, position_id, status, news), pricing (now_cost, cost_change_*, value_*), ownership (selected_by_percent, transfers_*), season totals (points, goals, assists, minutes, cards, saves, bonus, BPS), advanced (influence, creativity, threat, ict_index, expected_*), form (form, points_per_game, ep_next, ep_this), set-piece duties.
+
+
+The 3 small lookup tables (deferred, tiny)
+#	Table	From API key	Rows	Columns
+5	chips	chips	8	id, name, chip_type, number, start_event, stop_event
+6	phases	phases	11	id, name, start_event, stop_event, highest_score
+7	element_stats	element_stats	26	label, name (stat definitions)
+
+
+Not tables (config / scalars)
+- game_settings — a dict (~35 settings: squad size, transfer cap, currency multiplier, …). Store as JSON or a key/value table if you ever need it.
+- game_config — dict of rules, scoring, settings, status (nested JSON).
+- total_players — a single number: 11,303,420 managers.
+- contests — empty array this season (currently unused).
+
+
+TODO:
+---- create tables:
+psql -d project -f /Users/yesimhizir/Documents/projects/fpl-data-ingestor/src/main/resources/db/migration/V2__create_bootstrap_core.sql
+psql -d <dbname> -f /Users/yesimhizir/Documents/projects/fpl-data-ingestor/src/main/resources/db/migration/V3__create_bootstrap_lookups.sql
+connect db?
