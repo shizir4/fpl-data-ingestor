@@ -1,0 +1,24 @@
+spring:
+  config:
+    activate:
+      on-profile: aurora
+  datasource:
+    url: ${AURORA_JDBC_URL:jdbc:aws-wrapper:postgresql://fpl-database.cluster-c300uukwojm1.eu-north-1.rds.amazonaws.com:5432/fpl}
+    username: ${AURORA_DB_USERNAME:app_user}
+    driver-class-name: software.amazon.jdbc.Driver
+    hikari:
+      connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:30000}
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:5}
+      minimum-idle: 0
+      data-source-properties:
+        wrapperPlugins: iam
+        iamRegion: ${AWS_REGION:eu-north-1}
+        sslmode: require
+  flyway:
+    # The schema was created with psql, so baseline past V1-V3. If the schema
+    # is empty, Flyway applies the migrations normally instead.
+    baseline-on-migrate: true
+    baseline-version: 3
+  h2:
+    console:
+      enabled: false

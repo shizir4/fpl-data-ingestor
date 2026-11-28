@@ -1,6 +1,7 @@
 HELP.md
 target/
 .env
+fpl.env
 data/
 *.log
 .DS_Store

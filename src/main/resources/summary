@@ -1,0 +1,50 @@
+Here's the full picture of where the project stands.
+1. Starting point
+You had a working Aurora Serverless v2 PostgreSQL 17 cluster (fpl-database, eu-north-1) with IAM auth, plus a local fpl-db script. The Spring Boot repo (fpl-data-ingestor) was a walking skeleton: web + JPA + Flyway + H2, with only an ingest_runs table.
+2. Database schema (Flyway)
+Designed from the live bootstrap-static API (not from memory), validated on H2 + PostgreSQL 18, and applied to Aurora.
+Migration	Tables
+V1__create_ingest_runs.sql	ingest_runs (audit)
+V2__create_bootstrap_core.sql	teams, positions, gameweeks, players (77 cols)
+V3__create_bootstrap_lookups.sql	chips, phases, element_stats
+Key decisions: FPL ids as primary keys (idempotent upsert), code unique (stable across seasons), money stored in tenths, deadline_time_epoch as bigint, three deliberate renames (league_position, team_id, position_id), derived/volatile fields documented as excluded.
+All 8 tables exist in the Aurora fpl database.
+3. AWS database setup
+- Created app_user (LOGIN) and granted rds_iam
+- Hit must be able to SET ROLE "app_user" → fixed by creating fpl owned by postgres and granting usage, create on schema public to app_user
+- Updated the IAM policy to include /app_user (alongside /postgres)
+- Applied the 3 migrations via psql (as you ran them)
+4. Application code
+Area	Status
+Team entity	Aligned to schema: Integer id, leaguePosition, Integer teamDivision
+TeamDTO	Full field mapping + completed copy()
+TeamController	GET /api/v1/teams (list) and GET /api/v1/teams/{id}
+TeamService	getAllTeams(), 404 on missing id
+TeamRepository	JpaRepository<Team, Integer>
+Lombok	Added to pom.xml
+ingest_runs	Entity, repository, read controller
+Ingest client	Not present — built and then reverted at your request
+5. Configuration & security
+- application-aurora.yml — AWS JDBC wrapper, iam plugin, eu-north-1, sslmode=require, Flyway baseline at v3, 30s connect timeout for cold start
+- Dependencies — aws-advanced-jdbc-wrapper:4.7.0 + software.amazon.awssdk:rds:2.59.1 (the SDK is optional in the wrapper, so it must be added explicitly)
+- fpl.env — git-ignored, chmod 600; AWS keys stay in ~/.aws/credentials under fpl-rds, referenced via AWS_PROFILE
+- .env.example — tracked template
+6. Verified working
+Live run against Aurora with the aurora profile:
+db            : PostgreSQL, UP
+driver        : AWS Advanced JDBC Wrapper
+database      : PostgreSQL 17.9
+Flyway        : baselined at version 3
+GET /api/v1/teams    -> []      (table is empty)
+GET /api/v1/teams/1  -> 404
+./mvnw test → 2/2 passing.
+7. What's NOT done yet
+1. IntelliJ classpath — needs a Maven reload so the IDE sees the wrapper (the terminal build works).
+2. No data — teams has 0 rows, so the endpoint returns [].
+3. Entities for the other 6 tables — only teams is mapped.
+4. Ingest pipeline — reverted; needs re-adding (or a one-off data load).
+5. Access key rotation — outstanding from your original setup notes.
+6. Nothing is committed — all changes are in the working tree.
+Two gotchas worth remembering
+- Boot 4 uses Jackson 3 (tools.jackson.*, not com.fasterxml.jackson.databind.*).
+- Aurora IAM ARN uses the cluster Resource ID (cluster-BJ5N6…), not the endpoint hostname.
