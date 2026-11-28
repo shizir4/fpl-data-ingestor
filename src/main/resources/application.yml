@@ -40,9 +40,9 @@ fpl:
     connect-timeout: 10s
     read-timeout: 30s
   ingest:
-    # Every day at 00:00:00 Europe/London. Consumed by @Scheduled(cron = "${fpl.ingest.cron}").
     cron: "0 0 0 * * *"
-
+  teams:
+    check-cron: "0 0 10 * * *"
 ---
 spring:
   config:
