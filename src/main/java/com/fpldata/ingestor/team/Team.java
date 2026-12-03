@@ -1,69 +1,62 @@
 package com.fpldata.ingestor.team;
 
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
+/** A club, from bootstrap-static.teams. The id is assigned, never generated. */
 @Entity
 @Table(name = "teams")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class Team {
 
     @Id
     private Integer id;
 
     private Integer code;
-
     private Integer draw;
-
     private String form;
-
     private Integer loss;
-
     private String name;
-
     private Integer played;
-
     private Integer points;
-
-    @Column(name = "league_position")
     private Integer leaguePosition;
-
-    @Column(name = "short_name")
     private String shortName;
-
     private Integer strength;
-
-    @Column(name = "team_division")
     private Integer teamDivision;
-
     private Boolean unavailable;
-
     private Integer win;
-
-    @Column(name = "link_url")
     private String linkUrl;
-
-    @Column(name = "strength_overall_home")
     private Integer strengthOverallHome;
-
-    @Column(name = "strength_overall_away")
     private Integer strengthOverallAway;
-
-    @Column(name = "strength_attack_home")
     private Integer strengthAttackHome;
-
-    @Column(name = "strength_attack_away")
     private Integer strengthAttackAway;
-
-    @Column(name = "strength_defence_home")
     private Integer strengthDefenceHome;
-
-    @Column(name = "strength_defence_away")
     private Integer strengthDefenceAway;
-
-    @Column(name = "pulse_id")
     private Integer pulseId;
 
+    public Team() {
+    }
+
+    public void setId(Integer id) { this.id = id; }
+    public void setCode(Integer code) { this.code = code; }
+    public void setDraw(Integer draw) { this.draw = draw; }
+    public void setForm(String form) { this.form = form; }
+    public void setLoss(Integer loss) { this.loss = loss; }
+    public void setName(String name) { this.name = name; }
+    public void setPlayed(Integer played) { this.played = played; }
+    public void setPoints(Integer points) { this.points = points; }
+    public void setLeaguePosition(Integer leaguePosition) { this.leaguePosition = leaguePosition; }
+    public void setShortName(String shortName) { this.shortName = shortName; }
+    public void setStrength(Integer strength) { this.strength = strength; }
+    public void setTeamDivision(Integer teamDivision) { this.teamDivision = teamDivision; }
+    public void setUnavailable(Boolean unavailable) { this.unavailable = unavailable; }
+    public void setWin(Integer win) { this.win = win; }
+    public void setLinkUrl(String linkUrl) { this.linkUrl = linkUrl; }
+    public void setStrengthOverallHome(Integer strengthOverallHome) { this.strengthOverallHome = strengthOverallHome; }
+    public void setStrengthOverallAway(Integer strengthOverallAway) { this.strengthOverallAway = strengthOverallAway; }
+    public void setStrengthAttackHome(Integer strengthAttackHome) { this.strengthAttackHome = strengthAttackHome; }
+    public void setStrengthAttackAway(Integer strengthAttackAway) { this.strengthAttackAway = strengthAttackAway; }
+    public void setStrengthDefenceHome(Integer strengthDefenceHome) { this.strengthDefenceHome = strengthDefenceHome; }
+    public void setStrengthDefenceAway(Integer strengthDefenceAway) { this.strengthDefenceAway = strengthDefenceAway; }
+    public void setPulseId(Integer pulseId) { this.pulseId = pulseId; }
 }

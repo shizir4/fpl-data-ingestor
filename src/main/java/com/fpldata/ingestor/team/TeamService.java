@@ -1,19 +1,20 @@
 package com.fpldata.ingestor.team;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
-@RequiredArgsConstructor
 public class TeamService {
 
     private final TeamRepository teamRepository;
+
+    public TeamService(TeamRepository teamRepository) {
+        this.teamRepository = teamRepository;
+    }
 
     public List<Team> getAllTeams() {
         return teamRepository.findAll(Sort.by(Sort.Direction.ASC, "id"));
@@ -24,6 +25,4 @@ public class TeamService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Team not found with id " + id));
     }
-
-
 }
