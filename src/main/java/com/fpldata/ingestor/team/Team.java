@@ -4,7 +4,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** A club, from bootstrap-static.teams. The id is assigned, never generated. */
 @Entity
 @Table(name = "teams")
 public class Team {
@@ -59,4 +58,13 @@ public class Team {
     public void setStrengthDefenceHome(Integer strengthDefenceHome) { this.strengthDefenceHome = strengthDefenceHome; }
     public void setStrengthDefenceAway(Integer strengthDefenceAway) { this.strengthDefenceAway = strengthDefenceAway; }
     public void setPulseId(Integer pulseId) { this.pulseId = pulseId; }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
 }

@@ -29,8 +29,6 @@ Not tables (config / scalars)
 - total_players — a single number: 11,303,420 managers.
 - contests — empty array this season (currently unused).
 
-
-TODO:
 ---- create tables:
 psql -d project -f /Users/yesimhizir/Documents/projects/fpl-data-ingestor/src/main/resources/db/migration/V2__create_bootstrap_core.sql
 psql -d <dbname> -f /Users/yesimhizir/Documents/projects/fpl-data-ingestor/src/main/resources/db/migration/V3__create_bootstrap_lookups.sql

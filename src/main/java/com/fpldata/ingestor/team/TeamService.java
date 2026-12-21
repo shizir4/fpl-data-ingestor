@@ -25,4 +25,9 @@ public class TeamService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Team not found with id " + id));
     }
+
+    public String getTeamNameById(Integer id) {
+        Team team = getTeamById(id);
+        return team.getName();
+    }
 }

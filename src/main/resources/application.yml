@@ -39,10 +39,12 @@ fpl:
     base-url: https://fantasy.premierleague.com
     connect-timeout: 10s
     read-timeout: 30s
+
   ingest:
-    cron: "0 0 0 * * *"
-  teams:
-    check-cron: "0 0 10 * * *"
+    bootstrap-cron: "0 10 2 * * *"      # 02:10 London, after FPL price updates
+    fixtures-cron: "0 5 * * * *"        # hourly: current gameweek only
+    fixtures-live-cron: "0 */5 * * * *" # every 5 min: current gameweek during match window
+    fixtures-full-cron: "0 40 3 * * *"  # daily: all 380, after the 02:10 bootstrap
 ---
 spring:
   config:

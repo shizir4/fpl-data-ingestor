@@ -38,4 +38,52 @@ public class Position {
     public void setSquadMaxPlay(int squadMaxPlay) { this.squadMaxPlay = squadMaxPlay; }
     public void setUiShirtSpecific(boolean uiShirtSpecific) { this.uiShirtSpecific = uiShirtSpecific; }
     public void setElementCount(int elementCount) { this.elementCount = elementCount; }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getSingularName() {
+        return singularName;
+    }
+
+    public String getPluralName() {
+        return pluralName;
+    }
+
+    public String getSingularNameShort() {
+        return singularNameShort;
+    }
+
+    public int getSquadSelect() {
+        return squadSelect;
+    }
+
+    public String getPluralNameShort() {
+        return pluralNameShort;
+    }
+
+    public Integer getSquadMinSelect() {
+        return squadMinSelect;
+    }
+
+    public Integer getSquadMaxSelect() {
+        return squadMaxSelect;
+    }
+
+    public int getSquadMinPlay() {
+        return squadMinPlay;
+    }
+
+    public int getSquadMaxPlay() {
+        return squadMaxPlay;
+    }
+
+    public boolean isUiShirtSpecific() {
+        return uiShirtSpecific;
+    }
+
+    public int getElementCount() {
+        return elementCount;
+    }
 }

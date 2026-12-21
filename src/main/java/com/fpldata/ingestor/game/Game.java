@@ -19,9 +19,6 @@ public class Game {
     @Column(name = "gameweek_id")
     private Integer gameweekId;
 
-    /*kickoff time not null in db, offsetDateTime can be null
-        //TODO: db: not null kaldır
-     */
     @Column(name = "kickoff_time")
     private OffsetDateTime kickoffTime;
 
@@ -106,5 +103,57 @@ public class Game {
 
     public void setProvisionalStartTime(boolean provisionalStartTime) {
         this.provisionalStartTime = provisionalStartTime;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public Integer getGameweekId() {
+        return gameweekId;
+    }
+
+    public boolean getFinishedProvisional() {
+        return finishedProvisional;
+    }
+
+    public boolean getFinished() {
+        return finished;
+    }
+
+    public OffsetDateTime getKickoffTime() {
+        return kickoffTime;
+    }
+
+    public int getCode() {
+        return code;
+    }
+
+    public boolean isStarted() {
+        return started;
+    }
+
+    public int getMinutes() {
+        return minutes;
+    }
+
+    public int getHomeTeamId() {
+        return homeTeamId;
+    }
+
+    public int getAwayTeamId() {
+        return awayTeamId;
+    }
+
+    public Integer getHomeScore() {
+        return homeScore;
+    }
+
+    public Integer getAwayScore() {
+        return awayScore;
+    }
+
+    public boolean isProvisionalStartTime() {
+        return provisionalStartTime;
     }
 }

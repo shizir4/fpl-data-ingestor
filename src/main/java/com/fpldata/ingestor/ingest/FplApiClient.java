@@ -31,9 +31,30 @@ public class FplApiClient {
                 .build();
     }
 
+
+    //bootstrap-static
     public String fetch() {
         return http.get()
                 .uri("/api/bootstrap-static/")
+                .accept(MediaType.APPLICATION_JSON)
+                .retrieve()
+                .body(String.class);
+    }
+
+    //all games
+    public String fetchFixtures() {
+        return http.get()
+                .uri("api/fixtures/")
+                .accept(MediaType.APPLICATION_JSON)
+                .retrieve()
+                .body(String.class);
+    }
+
+
+    //current gameweek games
+    public String fetchCurrentFixtures(int gameweek) {
+        return http.get()
+                .uri("api/fixtures/?event={gameweek}", gameweek)
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
                 .body(String.class);

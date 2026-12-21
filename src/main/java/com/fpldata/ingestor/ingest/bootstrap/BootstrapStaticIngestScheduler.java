@@ -16,7 +16,7 @@ public class BootstrapStaticIngestScheduler {
         this.ingestService = ingestService;
     }
 
-    @Scheduled(cron = "${fpl.ingest.cron}", zone = "Europe/London")
+    @Scheduled(cron = "${fpl.ingest.bootstrap-cron}", zone = "Europe/London")
     public void run() {
         log.info("bootstrap-static ingest starting");
         BootstrapStaticCounts counts = ingestService.ingest();

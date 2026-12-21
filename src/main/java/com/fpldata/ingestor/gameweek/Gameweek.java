@@ -78,4 +78,8 @@ public class Gameweek {
     public void setMostViceCaptained(Integer mostViceCaptained) { this.mostViceCaptained = mostViceCaptained; }
     public void setTopElement(Integer topElement) { this.topElement = topElement; }
     public void setTopElementPoints(Integer topElementPoints) { this.topElementPoints = topElementPoints; }
+
+    public Integer getId() {
+        return id;
+    }
 }

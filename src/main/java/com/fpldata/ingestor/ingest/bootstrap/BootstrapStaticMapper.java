@@ -1,11 +1,16 @@
 package com.fpldata.ingestor.ingest.bootstrap;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.OffsetDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Function;
+
+import static com.fpldata.ingestor.ingest.JsonFields.integer;
+import static com.fpldata.ingestor.ingest.JsonFields.decimal;
+import static com.fpldata.ingestor.ingest.JsonFields.longOrZero;
+import static com.fpldata.ingestor.ingest.JsonFields.longValue;
+import static com.fpldata.ingestor.ingest.JsonFields.intOrZero;
+import static com.fpldata.ingestor.ingest.JsonFields.bool;
+import static com.fpldata.ingestor.ingest.JsonFields.text;
+import static com.fpldata.ingestor.ingest.JsonFields.time;
+import static com.fpldata.ingestor.ingest.JsonFields.date;
+import static com.fpldata.ingestor.ingest.JsonFields.mapArray;
 
 import org.springframework.stereotype.Component;
 
@@ -16,6 +21,7 @@ import com.fpldata.ingestor.player.Player;
 import com.fpldata.ingestor.position.Position;
 import com.fpldata.ingestor.team.Team;
 
+
 import tools.jackson.databind.JsonNode;
 
 @Component
@@ -23,22 +29,12 @@ public class BootstrapStaticMapper {
 
     public BootstrapStaticSnapshot toSnapshot(JsonNode root) {
         return new BootstrapStaticSnapshot(
-                map(root.get("element_types"), this::toPosition),
-                map(root.get("teams"), this::toTeam),
-                map(root.get("events"), this::toGameweek),
-                map(root.get("elements"), this::toPlayer),
-                map(root.get("chips"), this::toChip),
-                map(root.get("phases"), this::toPhase));
-    }
-
-    private <T> List<T> map(JsonNode array, Function<JsonNode, T> mapper) {
-        List<T> result = new ArrayList<>();
-        if (array != null && !array.isNull()) {
-            for (JsonNode node : array) {
-                result.add(mapper.apply(node));
-            }
-        }
-        return result;
+                mapArray(root.get("element_types"), this::toPosition),
+                mapArray(root.get("teams"), this::toTeam),
+                mapArray(root.get("events"), this::toGameweek),
+                mapArray(root.get("elements"), this::toPlayer),
+                mapArray(root.get("chips"), this::toChip),
+                mapArray(root.get("phases"), this::toPhase));
     }
 
     /** element_types -> positions. */
@@ -235,49 +231,4 @@ public class BootstrapStaticMapper {
         return info == null || info.isNull() ? null : integer(info, "points");
     }
 
-    //"an Integer or null, never a primitive and never an exception"
-    private static Integer integer(JsonNode node, String field) {
-        JsonNode value = node.get(field);
-        return value == null || value.isNull() ? null : value.asInt();
-    }
-
-    private static Long longValue(JsonNode node, String field) {
-        JsonNode value = node.get(field);
-        return value == null || value.isNull() ? null : value.asLong();
-    }
-
-    private static BigDecimal decimal(JsonNode node, String field) {
-        JsonNode value = node.get(field);
-        return value == null || value.isNull() ? null : new BigDecimal(value.asString());
-    }
-
-    private static String text(JsonNode node, String field) {
-        JsonNode value = node.get(field);
-        return value == null || value.isNull() ? null : value.asString();
-    }
-
-    private static boolean bool(JsonNode node, String field) {
-        JsonNode value = node.get(field);
-        return value != null && value.asBoolean();
-    }
-
-    private static OffsetDateTime time(JsonNode node, String field) {
-        JsonNode value = node.get(field);
-        return value == null || value.isNull() ? null : OffsetDateTime.parse(value.asString());
-    }
-
-    private static LocalDate date(JsonNode node, String field) {
-        JsonNode value = node.get(field);
-        return value == null || value.isNull() ? null : LocalDate.parse(value.asString());
-    }
-
-    private static int intOrZero(JsonNode node, String field) {
-        Integer value = integer(node, field);
-        return value == null ? 0 : value;
-    }
-
-    private static long longOrZero(JsonNode node, String field) {
-        Long value = longValue(node, field);
-        return value == null ? 0L : value;
-    }
 }
